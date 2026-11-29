@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:translateX="24"
+        android:translateY="24">
+        <!-- Graduation Cap Base & Diamond -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M30,8 L4,21 L30,34 L56,21 Z" />
+        <!-- Cap Neck & Ribbon -->
+        <path
+            android:fillColor="#FCD34D"
+            android:pathData="M52,24 L52,40 L48,40 L48,26 Z" />
+        <path
+            android:fillColor="#FCD34D"
+            android:pathData="M46,40 L54,40 L50,46 Z" />
+        <!-- Head Skull Cap Underneath -->
+        <path
+            android:fillColor="#E2E8F0"
+            android:pathData="M16,28 L16,40 C16,47 44,47 44,40 L44,28 L30,35 Z" />
+        <!-- Mentor & Student Discussion / Spark / Star Badge -->
+        <path
+            android:fillColor="#F59E0B"
+            android:pathData="M30,46 L33,52 L40,53 L35,58 L36,65 L30,62 L24,65 L25,58 L20,53 L27,52 Z" />
+    </group>
+</vector>

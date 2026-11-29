@@ -1,0 +1,157 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile for students, faculty, and mentors",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "faculty", "mentor"] },
+        "background": { "type": "string", "enum": ["tech", "non-tech", "foundations"] },
+        "bio": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "learningGoal": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email", "displayName", "role"]
+    },
+    "Doubt": {
+      "title": "Doubt",
+      "description": "Post-class student doubt or question with faculty answers, AI resolution, and MentorConnect scheduling",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentEmail": { "type": "string" },
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "questionText": { "type": "string" },
+        "codeSnippet": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "answered", "resolved"] },
+        "aiAnswer": { "type": "string" },
+        "facultyAnswer": { "type": "string" },
+        "facultyName": { "type": "string" },
+        "upvotedBy": { "type": "array" },
+        "bookmarkedBy": { "type": "array" },
+        "scheduledMeetUrl": { "type": "string" },
+        "scheduledMeetTime": { "type": "string" },
+        "scheduledCalendarUrl": { "type": "string" },
+        "scheduledMentorName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "subject", "questionText", "status"]
+    },
+    "OnlineClass": {
+      "title": "OnlineClass",
+      "description": "Scheduled online live class or MentorConnect doubt session with Google Meet, Calendar, and Gmail integration",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "mentorName": { "type": "string" },
+        "mentorId": { "type": "string" },
+        "mentorEmail": { "type": "string" },
+        "meetUrl": { "type": "string" },
+        "calendarUrl": { "type": "string" },
+        "scheduledTime": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "category": { "type": "string" },
+        "sessionMode": { "type": "string" },
+        "linkedDoubtId": { "type": "string" },
+        "attendeeEmails": { "type": "array" },
+        "agendaChecklist": { "type": "array" },
+        "isFree": { "type": "boolean" },
+        "priceInr": { "type": "integer" },
+        "status": { "type": "string", "enum": ["scheduled", "live", "completed"] },
+        "registeredStudentIds": { "type": "array" }
+      },
+      "required": ["id", "title", "subject", "mentorName", "meetUrl"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "1-on-1 mentor session booking with Razorpay checkout transaction",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "mentorId": { "type": "string" },
+        "mentorName": { "type": "string" },
+        "sessionTopic": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "paymentStatus": { "type": "string", "enum": ["paid", "pending", "refunded"] },
+        "razorpayPaymentId": { "type": "string" },
+        "meetUrl": { "type": "string" },
+        "sessionDate": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "mentorName", "amountInr", "paymentStatus"]
+    },
+    "StudyRecommendation": {
+      "title": "StudyRecommendation",
+      "description": "Personalized study recommendations tailored to learner background and progress",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "level": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "description": { "type": "string" },
+        "targetTrack": { "type": "string" },
+        "actionUrl": { "type": "string" },
+        "estimatedMinutes": { "type": "integer" },
+        "isCompleted": { "type": "boolean" }
+      },
+      "required": ["id", "userId", "title", "subject", "level"]
+    },
+    "ProgressRecord": {
+      "title": "ProgressRecord",
+      "description": "Learner progress analytics and metrics",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "doubtsAsked": { "type": "integer" },
+        "doubtsResolved": { "type": "integer" },
+        "sessionsAttended": { "type": "integer" },
+        "studyStreakDays": { "type": "integer" },
+        "techProficiencyPercent": { "type": "integer" },
+        "conceptsMastered": { "type": "integer" },
+        "lastUpdated": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profile collection"
+    },
+    "/doubts/{doubtId}": {
+      "schema": { "$ref": "#/entities/Doubt" },
+      "description": "Student doubts and questions"
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/OnlineClass" },
+      "description": "Live online classes and doubt clearing schedules"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "1-on-1 mentor booking sessions"
+    },
+    "/recommendations/{recId}": {
+      "schema": { "$ref": "#/entities/StudyRecommendation" },
+      "description": "Personalized study recommendations"
+    },
+    "/progress/{userId}": {
+      "schema": { "$ref": "#/entities/ProgressRecord" },
+      "description": "User learning progress metrics"
+    }
+  }
+}
